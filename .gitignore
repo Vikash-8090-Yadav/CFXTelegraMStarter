@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.cache/
+.env
+.env.local
+*.log
+coverage/
+.DS_Store
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/typechain-types/
+packages/contracts/deployments/

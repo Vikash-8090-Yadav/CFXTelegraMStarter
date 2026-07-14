@@ -1,0 +1,20 @@
+{
+  "name": "cfx-telegram-starter",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:mini-app": "npm run dev -w @cfx/mini-app",
+    "dev:api": "npm run dev -w @cfx/api",
+    "build": "npm run build --workspaces --if-present",
+    "contracts:compile": "npm run compile -w @cfx/contracts",
+    "contracts:deploy": "npm run deploy -w @cfx/contracts"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

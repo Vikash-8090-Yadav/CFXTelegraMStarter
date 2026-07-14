@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/config.ts","./src/main.tsx","./src/vite-env.d.ts","./src/components/contractpanel.tsx","./src/components/telegrampanel.tsx","./src/components/ui.tsx","./src/hooks/usetelegram.ts","./src/hooks/usewallet.ts"],"version":"5.9.3"}
