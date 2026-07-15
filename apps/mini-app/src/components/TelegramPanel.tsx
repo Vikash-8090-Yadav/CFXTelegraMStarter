@@ -139,11 +139,6 @@ export function WalletPanel() {
             then redeploy.
           </p>
         )}
-        <p className="muted small">
-          Telegram ke andar MetaMask extension nahi hota. Mobile pe WalletConnect use karo, aur
-          wallet mein Conflux eSpace Testnet (chain 71) select karo. Sign-in backend API pe depend
-          karta hai — Vercel pe public `VITE_API_URL` set karna zaroori hai.
-        </p>
       </div>
     </Card>
   );

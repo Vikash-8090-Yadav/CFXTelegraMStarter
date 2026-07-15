@@ -40,7 +40,7 @@ function getConnectErrorMessage(error: unknown): string {
 
 function getApiErrorMessage(error: unknown): string {
   if (error instanceof TypeError && error.message.toLowerCase().includes('fetch')) {
-    return `API unreachable (${API_URL}). Telegram/Vercel pe localhost kaam nahi karta — public API URL set karo (Railway/Render) aur VITE_API_URL update + redeploy karo.`;
+    return `API unreachable (${API_URL}). Set a public VITE_API_URL and redeploy.`;
   }
   return error instanceof Error ? error.message : 'Request failed';
 }
