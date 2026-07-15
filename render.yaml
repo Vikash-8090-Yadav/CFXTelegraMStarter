@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cfx-telegram-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm run start -w @cfx/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GREETING_CONTRACT_ADDRESS
+        sync: false
+      - key: ESPACE_RPC_URL
+        value: https://evmtestnet.confluxrpc.com
+      - key: ESPACE_CHAIN_ID
+        value: "71"
