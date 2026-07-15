@@ -79,6 +79,8 @@ export function WalletPanel() {
     isAuthenticating,
     authError,
     sessionToken,
+    hasInjectedProvider,
+    hasWalletConnect,
     connectWallet,
     disconnect,
     authenticateWallet,
@@ -110,14 +112,37 @@ export function WalletPanel() {
             </Button>
           </>
         ) : (
-          <Button onClick={connectWallet} disabled={isConnecting} fullWidth>
-            {isConnecting ? 'Connecting...' : 'Connect Conflux wallet'}
-          </Button>
+          <>
+            <Button
+              onClick={() => connectWallet('walletConnect')}
+              disabled={isConnecting || !hasWalletConnect}
+              fullWidth
+            >
+              {isConnecting ? 'Connecting...' : 'Connect with WalletConnect'}
+            </Button>
+            {hasInjectedProvider && (
+              <Button
+                variant="secondary"
+                onClick={() => connectWallet('injected')}
+                disabled={isConnecting}
+                fullWidth
+              >
+                Connect browser wallet
+              </Button>
+            )}
+          </>
         )}
         {authError && <p className="error-text">{authError}</p>}
+        {!hasWalletConnect && (
+          <p className="error-text">
+            WalletConnect project ID missing. Add `VITE_WALLETCONNECT_PROJECT_ID` in Vercel/.env
+            then redeploy.
+          </p>
+        )}
         <p className="muted small">
-          Uses Conflux eSpace (EVM). MetaMask or Fluent with eSpace network works in Telegram
-          in-app browser.
+          Telegram ke andar MetaMask extension nahi hota. Mobile pe WalletConnect use karo, aur
+          wallet mein Conflux eSpace Testnet (chain 71) select karo. Sign-in backend API pe depend
+          karta hai — Vercel pe public `VITE_API_URL` set karna zaroori hai.
         </p>
       </div>
     </Card>
